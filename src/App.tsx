@@ -12,7 +12,7 @@ export function App() {
   const [lang, setLang] = useState<Lang>('en');
 
   return (
-    <div className="min-h-screen bg-[#121212] text-[#EDEDED]">
+    <div className="min-h-screen bg-[#070D19] text-[#F1F5F9]">
       <Navbar lang={lang} setLang={setLang} />
       <main>
         <Hero lang={lang} />

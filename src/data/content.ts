@@ -16,6 +16,7 @@ export interface EventItem {
 
 export interface TeamMember {
   id: string;
+  tier: 1 | 2 | 3 | 4;
   name: string;
   initials: string;
   callsign: string;
@@ -24,13 +25,13 @@ export interface TeamMember {
   focus: { en: string; tr: string };
   github: string;
   linkedin: string;
-  accent: 'orange' | 'blue';
+  accent: 'cobalt' | 'cyan';
 }
 
 export interface PillarItem {
   id: string;
   code: string;
-  accent: 'orange' | 'blue';
+  accent: 'cobalt' | 'cyan';
   icon: 'cpu' | 'terminal' | 'trophy';
   title: { en: string; tr: string };
   subtitle: { en: string; tr: string };
@@ -49,92 +50,92 @@ export const NAV_LINKS = [
 export const PILLARS: PillarItem[] = [
   {
     id: 'competitive',
-    code: 'DIV-01 // FIELD OPS',
-    accent: 'orange',
+    code: '01 // PROJE & YARIŞMA TAKIMLARI',
+    accent: 'cobalt',
     icon: 'cpu',
     title: {
-      en: 'Competitive Robotics Teams',
-      tr: 'Yarışma Robotik Takımları',
+      en: 'Yarışma Takımlarımız',
+      tr: 'Yarışma Takımlarımız',
     },
     subtitle: {
-      en: 'Mission-ready autonomous platforms engineered from chassis to flight & navigation stack.',
-      tr: 'Şasiden uçuş ve navigasyon yazılımına kadar sıfırdan geliştirilen otonom platformlar.',
+      en: 'Fikir aşamasından saha testlerine kadar tamamen öğrenciler tarafından geliştirilen robotik sistemler.',
+      tr: 'Fikir aşamasından saha testlerine kadar tamamen öğrenciler tarafından geliştirilen robotik sistemler.',
     },
     bullets: {
       en: [
-        'Autonomous UAVs & multi-rotor vision-guided drones',
-        'Unmanned Ground Vehicles (Rovers) with LiDAR SLAM',
-        'Combat & Robolig units competing at ODTÜ Robot Günleri, İZTECH Robolig & TEKNOFEST',
+        'Otonom İHA ve görüntü işleme tabanlı hava araçları',
+        'Zorlu arazi koşullarına uygun İnsansız Kara Araçları (İKA)',
+        'ODTÜ Robot Günleri, İTÜ Robot Olimpiyatları ve TEKNOFEST hazırlıkları',
       ],
       tr: [
-        'Görüntü işlemeli Otonom İHA ve çok rotorlu sistemler',
-        'LiDAR SLAM tabanlı İnsansız Kara Araçları (Rover)',
-        'ODTÜ Robot Günleri, İZTECH Robolig ve TEKNOFEST yarışma birimleri',
+        'Otonom İHA ve görüntü işleme tabanlı hava araçları',
+        'Zorlu arazi koşullarına uygun İnsansız Kara Araçları (İKA)',
+        'ODTÜ Robot Günleri, İTÜ Robot Olimpiyatları ve TEKNOFEST hazırlıkları',
       ],
     },
     stat: {
       value: '12+',
-      label: { en: 'NATIONAL PODIUMS', tr: 'ULUSAL DERECE' },
+      label: { en: 'ULUSAL DERECE', tr: 'ULUSAL DERECE' },
     },
   },
   {
     id: 'workshops',
-    code: 'DIV-02 // LAB TRAINING',
-    accent: 'blue',
+    code: '02 // EĞİTİM & GELİŞİM',
+    accent: 'cyan',
     icon: 'terminal',
     title: {
-      en: 'Technical Workshops & Labs',
-      tr: 'Teknik Atölyeler & Laboratuvar',
+      en: 'Uygulamalı Teknik Atölyeler',
+      tr: 'Uygulamalı Teknik Atölyeler',
     },
     subtitle: {
-      en: 'Hands-on peer-to-peer engineering bootcamps designed to take freshmen to hardware fluency.',
-      tr: 'Yeni üyeleri temel seviyeden donanım uzmanlığına taşıyan uygulamalı mühendislik kampları.',
+      en: 'Sıfırdan başlayanları bile proje geliştirecek seviyeye taşıyan akran odaklı mühendislik eğitimleri.',
+      tr: 'Sıfırdan başlayanları bile proje geliştirecek seviyeye taşıyan akran odaklı mühendislik eğitimleri.',
     },
     bullets: {
       en: [
-        'Embedded C/C++, STM32 & real-time sensor interfacing',
-        'ROS 2 middleware, Gazebo simulation & autonomous pathing',
-        'Fusion 360 CAD, multi-layer PCB Design (KiCad) & Git workflows',
+        'Gömülü sistemler, C/C++ ve mikrodenetleyici programlama',
+        'Elektronik devre kurulumu ve uygulamalı lehimleme eğitimleri',
+        'SolidWorks ile 3B CAD tasarım ve montaj modelleme eğitimleri',
       ],
       tr: [
-        'Gömülü C/C++, STM32 ve gerçek zamanlı sensör haberleşmesi',
-        'ROS 2 ara katmanı, Gazebo simülasyonu ve otonom rota planlama',
-        'Fusion 360 CAD, çok katmanlı PCB Tasarımı (KiCad) ve Git akışları',
+        'Gömülü sistemler, C/C++ ve mikrodenetleyici programlama',
+        'Elektronik devre kurulumu ve uygulamalı lehimleme eğitimleri',
+        'SolidWorks ile 3B CAD tasarım ve montaj modelleme eğitimleri',
       ],
     },
     stat: {
-      value: '40+',
-      label: { en: 'ANNUAL LAB HOURS', tr: 'YILLIK LAB SAATİ' },
+      value: '40+ Saat',
+      label: { en: 'YILLIK EĞİTİM & ATÖLYE', tr: 'YILLIK EĞİTİM & ATÖLYE' },
     },
   },
   {
     id: 'flagship',
-    code: 'DIV-03 // COMMUNITY HUB',
-    accent: 'orange',
+    code: '03 // ETKİNLİK & TOPLULUK',
+    accent: 'cobalt',
     icon: 'trophy',
     title: {
-      en: 'Flagship Organizations',
-      tr: 'Öncü Organizasyonlar',
+      en: 'Organizasyon ve Zirveler',
+      tr: 'Organizasyon ve Zirveler',
     },
     subtitle: {
-      en: 'Connecting university makers, defense & robotics industry leaders, and future STEM talent.',
-      tr: 'Üniversiteli geliştiricileri, robotik endüstrisi liderlerini ve geleceğin mühendislerini buluşturuyoruz.',
+      en: "Türkiye'nin dört bir yanından teknoloji meraklılarını ve sektör profesyonellerini kampüsümüzde buluşturuyoruz.",
+      tr: "Türkiye'nin dört bir yanından teknoloji meraklılarını ve sektör profesyonellerini kampüsümüzde buluşturuyoruz.",
     },
     bullets: {
       en: [
-        'Host of the International Marmara Robot Olympics (Marmara Robot Olimpiyatları) since 2015',
-        'Industry tech talks with R&D engineers from leading robotics labs',
-        'High-school STEM outreach & open-hardware lab days',
+        'Geleneksel Uluslararası Marmara Robot Olimpiyatları',
+        'Sektör mühendisleriyle teknik söyleşiler ve kariyer buluşmaları',
+        'Kulüp içi tanışma buluşmaları ve çeşitli sosyal etkinlikler',
       ],
       tr: [
-        '2015’ten beri Uluslararası Marmara Robot Olimpiyatları ev sahipliği',
-        'Öncü robotik ve savunma Ar-Ge mühendisleriyle teknik söyleşiler',
-        'Lise düzeyinde STEM eğitimleri ve açık laboratuvar günleri',
+        'Geleneksel Uluslararası Marmara Robot Olimpiyatları',
+        'Sektör mühendisleriyle teknik söyleşiler ve kariyer buluşmaları',
+        'Kulüp içi tanışma buluşmaları ve çeşitli sosyal etkinlikler',
       ],
     },
     stat: {
-      value: '2,500+',
-      label: { en: 'EVENT PARTICIPANTS', tr: 'ETKİNLİK KATILIMCISI' },
+      value: "2010'dan Beri",
+      label: { en: 'KÖKLÜ DENEYİM', tr: 'KÖKLÜ DENEYİM' },
     },
   },
 ];
@@ -245,65 +246,188 @@ export const INITIAL_EVENTS: EventItem[] = [
 ];
 
 export const TEAM_MEMBERS: TeamMember[] = [
+  // Tier 1: Top Command (1 person)
   {
     id: 'pres',
+    tier: 1,
     name: 'Kerem Yılmaz',
     initials: 'KY',
-    callsign: 'UNIT-01 // CMD',
+    callsign: 'CMD-01 // PRES',
     role: { en: 'Club President', tr: 'Kulüp Başkanı' },
     department: { en: 'Mechatronics Engineering', tr: 'Mekatronik Mühendisliği' },
     focus: {
       en: 'Club Strategy, Marmara Robot Olympics & Industry Partnerships',
       tr: 'Kulüp Stratejisi, Marmara Robot Olimpiyatları & Sanayi İş Birlikleri',
     },
-    github: 'https://github.com',
+    github: 'https://github.com/muferobotics',
     linkedin: 'https://linkedin.com',
-    accent: 'orange',
+    accent: 'cobalt',
+  },
+
+  // Tier 2: Executive Vice Presidents (2 people)
+  {
+    id: 'vp-tech',
+    tier: 2,
+    name: 'Selin Karaca',
+    initials: 'SK',
+    callsign: 'EXEC-02 // R&D',
+    role: { en: 'Vice President — R&D', tr: 'Başkan Yardımcısı — Ar-Ge' },
+    department: { en: 'Electrical & Electronics Eng.', tr: 'Elektrik-Elektronik Müh.' },
+    focus: {
+      en: 'Technical Division Oversight, Lab B-204 Inventory & Competition Readiness',
+      tr: 'Teknik Birim Koordinasyonu, Lab B-204 Envanteri & Yarışma Hazırlığı',
+    },
+    github: 'https://github.com/muferobotics',
+    linkedin: 'https://linkedin.com',
+    accent: 'cyan',
   },
   {
+    id: 'vp-ops',
+    tier: 2,
+    name: 'Mert Özdemir',
+    initials: 'MÖ',
+    callsign: 'EXEC-03 // OPS',
+    role: { en: 'Vice President — Operations', tr: 'Başkan Yardımcısı — Operasyon' },
+    department: { en: 'Industrial Engineering', tr: 'Endüstri Mühendisliği' },
+    focus: {
+      en: 'Sponsorships, University Relations, Budget & National Travel Logistics',
+      tr: 'Sponsorluklar, Üniversite İlişkileri, Bütçe & Yarışma Lojistiği',
+    },
+    github: 'https://github.com/muferobotics',
+    linkedin: 'https://linkedin.com',
+    accent: 'cobalt',
+  },
+
+  // Tier 3: Core Technical Division Leads (4 people)
+  {
     id: 'auto',
+    tier: 3,
     name: 'Zeynep Aksoy',
     initials: 'ZA',
-    callsign: 'UNIT-02 // NAV',
+    callsign: 'DIV-01 // NAV',
     role: { en: 'Autonomous Systems Captain', tr: 'Otonom Sistemler Kaptanı' },
     department: { en: 'Electrical & Electronics Eng.', tr: 'Elektrik-Elektronik Müh.' },
     focus: {
       en: 'ROS 2 Navigation, Sensor Fusion, PX4 Flight Control & SLAM',
       tr: 'ROS 2 Navigasyon, Sensör Füzyonu, PX4 Uçuş Kontrolü & SLAM',
     },
-    github: 'https://github.com',
+    github: 'https://github.com/muferobotics',
     linkedin: 'https://linkedin.com',
-    accent: 'blue',
+    accent: 'cyan',
   },
   {
     id: 'mech',
+    tier: 3,
     name: 'Emirhan Kaya',
     initials: 'EK',
-    callsign: 'UNIT-03 // CAD',
+    callsign: 'DIV-02 // CAD',
     role: { en: 'Mechanical & Rover Lead', tr: 'Mekanik & Rover Lideri' },
     department: { en: 'Mechanical Engineering', tr: 'Makine Mühendisliği' },
     focus: {
       en: 'Rocker-Bogie Suspension, Carbon Composites & CNC Prototyping',
       tr: 'Rocker-Bogie Süspansiyon, Karbon Kompozit & CNC Prototipleme',
     },
-    github: 'https://github.com',
+    github: 'https://github.com/muferobotics',
     linkedin: 'https://linkedin.com',
-    accent: 'orange',
+    accent: 'cobalt',
+  },
+  {
+    id: 'emb',
+    tier: 3,
+    name: 'Burak Şahin',
+    initials: 'BŞ',
+    callsign: 'DIV-03 // PCB',
+    role: { en: 'Embedded & Electronics Lead', tr: 'Gömülü & Elektronik Lideri' },
+    department: { en: 'Mechatronics Engineering', tr: 'Mekatronik Mühendisliği' },
+    focus: {
+      en: 'STM32 Firmware, Multi-Layer KiCad PCBs, BMS & Power Distribution',
+      tr: 'STM32 Yazılımı, Çok Katmanlı KiCad PCB, BMS & Güç Dağıtımı',
+    },
+    github: 'https://github.com/muferobotics',
+    linkedin: 'https://linkedin.com',
+    accent: 'cyan',
   },
   {
     id: 'soft',
+    tier: 3,
     name: 'Defne Demir',
     initials: 'DD',
-    callsign: 'UNIT-04 // SYS',
+    callsign: 'DIV-04 // SYS',
     role: { en: 'Software / IT Coordinator', tr: 'Yazılım / BT Koordinatörü' },
     department: { en: 'Computer Engineering', tr: 'Bilgisayar Mühendisliği' },
     focus: {
       en: 'Computer Vision, Edge AI Pipelines, Telemetry UI & CI/CD',
       tr: 'Bilgisayarlı Görü, Uç Yapay Zeka, Telemetri Arayüzü & CI/CD',
     },
-    github: 'https://github.com',
+    github: 'https://github.com/muferobotics',
     linkedin: 'https://linkedin.com',
-    accent: 'blue',
+    accent: 'cobalt',
+  },
+
+  // Tier 4: Team Captains & Club Operations (4 people)
+  {
+    id: 'uav',
+    tier: 4,
+    name: 'Kaan Arslan',
+    initials: 'KA',
+    callsign: 'OPS-05 // UAV',
+    role: { en: 'Autonomous UAV Captain', tr: 'Otonom İHA Kaptanı' },
+    department: { en: 'Mechanical Engineering', tr: 'Makine Mühendisliği' },
+    focus: {
+      en: 'Fixed-Wing & Quadrotor Aerodynamics, Vision-Guided Drop Systems',
+      tr: 'Sabit Kanat & Çok Rotorlu Aerodinamik, Görüntü Tabanlı Görev Sistemleri',
+    },
+    github: 'https://github.com/muferobotics',
+    linkedin: 'https://linkedin.com',
+    accent: 'cobalt',
+  },
+  {
+    id: 'robolig',
+    tier: 4,
+    name: 'Ece Aydın',
+    initials: 'EA',
+    callsign: 'OPS-06 // BOT',
+    role: { en: 'Combat & Robolig Captain', tr: 'Robolig & Savaş Robotu Kaptanı' },
+    department: { en: 'Mechatronics Engineering', tr: 'Mekatronik Mühendisliği' },
+    focus: {
+      en: 'High-Torque Line Followers, Mini Sumo & İZTECH Robolig Units',
+      tr: 'Yüksek Torklu Çizgi İzleyen, Mini Sumo & İZTECH Robolig Birimleri',
+    },
+    github: 'https://github.com/muferobotics',
+    linkedin: 'https://linkedin.com',
+    accent: 'cyan',
+  },
+  {
+    id: 'mro',
+    tier: 4,
+    name: 'Yusuf Çelik',
+    initials: 'YÇ',
+    callsign: 'OPS-07 // MRO',
+    role: { en: 'MRO & Events Coordinator', tr: 'MRO & Etkinlik Koordinatörü' },
+    department: { en: 'Industrial Engineering', tr: 'Endüstri Mühendisliği' },
+    focus: {
+      en: 'Marmara Robot Olympics Track Ops, Refereeing & STEM Outreach',
+      tr: 'Marmara Robot Olimpiyatları Pist Operasyonu, Hakemlik & STEM',
+    },
+    github: 'https://github.com/muferobotics',
+    linkedin: 'https://linkedin.com',
+    accent: 'cobalt',
+  },
+  {
+    id: 'media',
+    tier: 4,
+    name: 'İrem Koç',
+    initials: 'İK',
+    callsign: 'OPS-08 // COM',
+    role: { en: 'Media & Community Lead', tr: 'Medya & Topluluk Lideri' },
+    department: { en: 'Computer Engineering', tr: 'Bilgisayar Mühendisliği' },
+    focus: {
+      en: 'Technical Documentation, Social Channels & Workshop Onboarding',
+      tr: 'Teknik Dokümantasyon, Sosyal Medya & Atölye Katılım Süreçleri',
+    },
+    github: 'https://github.com/muferobotics',
+    linkedin: 'https://linkedin.com',
+    accent: 'cyan',
   },
 ];
 
@@ -344,12 +468,12 @@ export const COPY = {
       tr: 'Otonom Sistemler & Yeni Nesil Robotik Mühendisliği',
     },
     subheadline: {
-      en: 'Marmara University Faculty of Engineering Robotics Club unites competitive autonomous teams, hands-on hardware workshops, and flagship national robotics organizations under one precision lab.',
-      tr: 'Marmara Üniversitesi Mühendislik Fakültesi Robot Kulübü; ulusal yarışma takımlarını, uygulamalı donanım atölyelerini ve öncü robotik organizasyonlarını tek bir Ar-Ge laboratuvarında birleştirir.',
+      en: 'Marmara University Faculty of Engineering Robotics Club unites competitive autonomous teams, hands-on hardware workshops, and flagship national tech events under one precision lab.',
+      tr: 'Marmara Üniversitesi Mühendislik Fakültesi Robot Kulübü; ulusal yarışma takımlarını, uygulamalı donanım atölyelerini ve öncü teknoloji etkinliklerini tek bir Ar-Ge laboratuvarında birleştirir.',
     },
     countdownLabel: {
-      en: 'MARMARA ROBOT OLYMPICS & FALL RECRUITMENT',
-      tr: 'MARMARA ROBOT OLİMPİYATLARI & GÜZ ÜYE ALIMI',
+      en: '5th MARMARA ROBOT OLYMPICS',
+      tr: '5. MARMARA ROBOT OLİMPİYATLARI',
     },
     countdownStatus: {
       en: 'TELEMETRY LIVE',
@@ -368,11 +492,17 @@ export const COPY = {
     telemetryLab: 'LAB B-204 // ONLINE',
   },
   whatWeDo: {
-    eyebrow: { en: '01 // CORE PILLARS', tr: '01 // TEMEL SÜTUNLAR' },
-    title: { en: 'What We Do', tr: 'Neler Yapıyoruz' },
+    eyebrow: {
+      en: '01 // FAALİYET ALANLARIMIZ',
+      tr: '01 // FAALİYET ALANLARIMIZ',
+    },
+    title: {
+      en: 'ATÖLYEDE ÖĞRENİYOR, SAHADA YARIŞIYORUZ',
+      tr: 'ATÖLYEDE ÖĞRENİYOR, SAHADA YARIŞIYORUZ',
+    },
     subtitle: {
-      en: 'From raw aluminum billets and custom PCBs to autonomous field missions — every system is built by students.',
-      tr: 'Ham alüminyumdan özel PCB tasarımına ve otonom saha görevlerine kadar her sistem öğrenciler tarafından üretilir.',
+      en: 'Teorik mühendislik bilgisini gerçeğe dönüştürüyor; mekanik tasarımdan otonom yazılıma kadar her aşamayı birlikte geliştiriyoruz.',
+      tr: 'Teorik mühendislik bilgisini gerçeğe dönüştürüyor; mekanik tasarımdan otonom yazılıma kadar her aşamayı birlikte geliştiriyoruz.',
     },
   },
   events: {

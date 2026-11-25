@@ -56,7 +56,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
   return (
     <section
       id="join"
-      className="relative border-b border-[#2E2E34] bg-[#121212] bg-blueprint-grid py-20 lg:py-24"
+      className="relative border-b border-[#1E3252] bg-[#070D19] bg-blueprint-grid py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -68,7 +68,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Why Join + Social Channels */}
           <div className="lg:col-span-5">
-            <h3 className="font-display text-xl font-bold tracking-tight text-[#EDEDED] uppercase">
+            <h3 className="font-display text-xl font-bold tracking-tight text-[#F1F5F9] uppercase">
               {COPY.join.perksTitle[lang]}
             </h3>
 
@@ -78,16 +78,16 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                 return (
                   <div
                     key={perk.title}
-                    className="flex items-start gap-4 rounded-lg border border-[#2E2E34] bg-[#1F1F23]/80 p-4"
+                    className="flex items-start gap-4 rounded-lg border border-[#1E3252] bg-[#0F1A2E]/90 p-4 transition-colors hover:border-[#0EA5E9]/45"
                   >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded border border-[#38BDF8]/30 bg-[#38BDF8]/10 text-[#38BDF8]">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded border border-[#0EA5E9]/35 bg-[#0EA5E9]/12 text-[#38BDF8]">
                       <Icon className="h-4 w-4" />
                     </div>
                     <div>
-                      <h4 className="font-display text-sm font-bold text-[#EDEDED]">
+                      <h4 className="font-display text-sm font-bold text-[#F1F5F9]">
                         {perk.title}
                       </h4>
-                      <p className="mt-1 text-xs leading-relaxed text-[#9CA3AF]">
+                      <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
                         {perk.desc}
                       </p>
                     </div>
@@ -102,16 +102,16 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                 href="https://instagram.com/muferobotics"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded border border-[#2E2E34] bg-[#1F1F23] px-3.5 py-2 font-mono text-xs text-[#EDEDED] transition-colors hover:border-[#FF5722] hover:text-[#FF5722]"
+                className="inline-flex items-center gap-2 rounded border border-[#1E3252] bg-[#0F1A2E] px-3.5 py-2 font-mono text-xs text-[#F1F5F9] transition-colors hover:border-[#0EA5E9] hover:text-[#38BDF8]"
               >
-                <Instagram className="h-4 w-4 text-[#FF5722]" />
+                <Instagram className="h-4 w-4 text-[#38BDF8]" />
                 @muferobotics
               </a>
               <a
                 href="https://github.com/muferobotics"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded border border-[#2E2E34] bg-[#1F1F23] px-3.5 py-2 font-mono text-xs text-[#EDEDED] transition-colors hover:border-[#38BDF8] hover:text-[#38BDF8]"
+                className="inline-flex items-center gap-2 rounded border border-[#1E3252] bg-[#0F1A2E] px-3.5 py-2 font-mono text-xs text-[#F1F5F9] transition-colors hover:border-[#0EA5E9] hover:text-[#38BDF8]"
               >
                 <Github className="h-4 w-4 text-[#38BDF8]" />
                 GitHub
@@ -120,36 +120,36 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                 href="https://youtube.com/@muferobotics"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded border border-[#2E2E34] bg-[#1F1F23] px-3.5 py-2 font-mono text-xs text-[#EDEDED] transition-colors hover:border-[#FF5722] hover:text-[#FF5722]"
+                className="inline-flex items-center gap-2 rounded border border-[#1E3252] bg-[#0F1A2E] px-3.5 py-2 font-mono text-xs text-[#F1F5F9] transition-colors hover:border-[#0EA5E9] hover:text-[#38BDF8]"
               >
-                <Youtube className="h-4 w-4 text-[#FF5722]" />
+                <Youtube className="h-4 w-4 text-[#38BDF8]" />
                 YouTube
               </a>
             </div>
           </div>
 
-          {/* Right Column: Interactive Dark Recruitment Form Card */}
+          {/* Right Column: Interactive Dark Navy Form Card (#0F1A2E) */}
           <div className="lg:col-span-7">
-            <div className="relative overflow-hidden rounded-lg border border-[#2E2E34] bg-[#1F1F23] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:p-8">
-              <div className="absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-[#FF5722] via-[#38BDF8] to-[#FF5722]" />
+            <div className="relative overflow-hidden rounded-lg border border-[#1E3252] bg-[#0F1A2E] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.45),0_0_28px_rgba(14,165,233,0.08)] sm:p-8">
+              <div className="absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-[#2563EB] via-[#0EA5E9] to-[#38BDF8]" />
 
-              <div className="mb-6 flex items-center justify-between border-b border-[#2E2E34] pb-4">
+              <div className="mb-6 flex items-center justify-between border-b border-[#1E3252] pb-4">
                 <div>
                   <span className="font-mono text-[10px] tracking-[0.2em] text-[#38BDF8]">
                     RECRUITMENT // FALL-2026
                   </span>
-                  <h3 className="mt-1 font-display text-xl font-bold text-[#EDEDED]">
+                  <h3 className="mt-1 font-display text-xl font-bold text-[#F1F5F9]">
                     {COPY.join.formTitle[lang]}
                   </h3>
                 </div>
-                <Sparkles className="h-5 w-5 text-[#FF5722]" />
+                <Sparkles className="h-5 w-5 text-[#38BDF8]" />
               </div>
 
               {submittedRef ? (
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="rounded-lg border border-[#38BDF8]/40 bg-[#121212] p-6"
+                  className="rounded-lg border border-[#38BDF8]/45 bg-[#070D19] p-6 shadow-[0_0_24px_rgba(56,189,248,0.12)]"
                 >
                   <div className="flex items-center gap-3 text-[#38BDF8]">
                     <CheckCircle2 className="h-6 w-6 shrink-0" />
@@ -157,21 +157,21 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                       {COPY.join.successBannerTitle[lang]}
                     </span>
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-[#EDEDED]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#F1F5F9]">
                     {COPY.join.successBannerText[lang]}
                   </p>
-                  <div className="mt-4 grid grid-cols-1 gap-2 rounded border border-[#2E2E34] bg-[#1F1F23] p-3.5 font-mono text-xs sm:grid-cols-2">
+                  <div className="mt-4 grid grid-cols-1 gap-2 rounded border border-[#1E3252] bg-[#0F1A2E] p-3.5 font-mono text-xs sm:grid-cols-2">
                     <div>
-                      <span className="text-[#9CA3AF]">REF ID: </span>
-                      <span className="font-bold text-[#FF5722]">{submittedRef}</span>
+                      <span className="text-[#94A3B8]">REF ID: </span>
+                      <span className="font-bold text-[#38BDF8]">{submittedRef}</span>
                     </div>
                     <div>
-                      <span className="text-[#9CA3AF]">APPLICANT: </span>
-                      <span className="text-[#EDEDED]">{fullName}</span>
+                      <span className="text-[#94A3B8]">APPLICANT: </span>
+                      <span className="text-[#F1F5F9]">{fullName}</span>
                     </div>
                     <div className="sm:col-span-2">
-                      <span className="text-[#9CA3AF]">TRACKS: </span>
-                      <span className="text-[#38BDF8]">
+                      <span className="text-[#94A3B8]">TRACKS: </span>
+                      <span className="text-[#0EA5E9]">
                         {selectedTracks
                           .map(
                             (id) =>
@@ -184,7 +184,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="mt-5 rounded border border-[#2E2E34] bg-[#1F1F23] px-4 py-2 font-mono text-xs font-semibold text-[#EDEDED] transition-colors hover:border-[#FF5722] hover:text-[#FF5722] cursor-pointer"
+                    className="mt-5 rounded border border-[#1E3252] bg-[#0F1A2E] px-4 py-2 font-mono text-xs font-semibold text-[#F1F5F9] transition-colors hover:border-[#0EA5E9] hover:text-[#38BDF8] cursor-pointer"
                   >
                     {COPY.join.resetFormBtn[lang]}
                   </button>
@@ -195,7 +195,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                     <div>
                       <label
                         htmlFor="fullName"
-                        className="mb-1.5 block font-mono text-[11px] text-[#9CA3AF] uppercase"
+                        className="mb-1.5 block font-mono text-[11px] text-[#94A3B8] uppercase"
                       >
                         {COPY.join.fullName[lang]} *
                       </label>
@@ -206,13 +206,13 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder={lang === 'en' ? 'e.g. Deniz Arslan' : 'Örn. Deniz Arslan'}
-                        className="w-full rounded border border-[#2E2E34] bg-[#121212] px-3.5 py-2.5 text-sm text-[#EDEDED] placeholder-[#9CA3AF]/50 focus:border-[#38BDF8] focus:outline-none"
+                        className="w-full rounded border border-[#1E3252] bg-[#070D19] px-3.5 py-2.5 text-sm text-[#F1F5F9] placeholder-[#94A3B8]/50 focus:border-[#0EA5E9] focus:outline-none"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="univEmail"
-                        className="mb-1.5 block font-mono text-[11px] text-[#9CA3AF] uppercase"
+                        className="mb-1.5 block font-mono text-[11px] text-[#94A3B8] uppercase"
                       >
                         {COPY.join.email[lang]} *
                       </label>
@@ -223,7 +223,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="deniz.arslan@marun.edu.tr"
-                        className="w-full rounded border border-[#2E2E34] bg-[#121212] px-3.5 py-2.5 text-sm text-[#EDEDED] placeholder-[#9CA3AF]/50 focus:border-[#38BDF8] focus:outline-none"
+                        className="w-full rounded border border-[#1E3252] bg-[#070D19] px-3.5 py-2.5 text-sm text-[#F1F5F9] placeholder-[#94A3B8]/50 focus:border-[#0EA5E9] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -232,7 +232,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                     <div>
                       <label
                         htmlFor="department"
-                        className="mb-1.5 block font-mono text-[11px] text-[#9CA3AF] uppercase"
+                        className="mb-1.5 block font-mono text-[11px] text-[#94A3B8] uppercase"
                       >
                         {COPY.join.department[lang]}
                       </label>
@@ -240,7 +240,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                         id="department"
                         value={department}
                         onChange={(e) => setDepartment(e.target.value)}
-                        className="w-full rounded border border-[#2E2E34] bg-[#121212] px-3.5 py-2.5 text-sm text-[#EDEDED] focus:border-[#38BDF8] focus:outline-none"
+                        className="w-full rounded border border-[#1E3252] bg-[#070D19] px-3.5 py-2.5 text-sm text-[#F1F5F9] focus:border-[#0EA5E9] focus:outline-none"
                       >
                         <option value="Mechatronics Engineering">
                           {lang === 'en' ? 'Mechatronics Engineering' : 'Mekatronik Mühendisliği'}
@@ -268,7 +268,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                     <div>
                       <label
                         htmlFor="classYear"
-                        className="mb-1.5 block font-mono text-[11px] text-[#9CA3AF] uppercase"
+                        className="mb-1.5 block font-mono text-[11px] text-[#94A3B8] uppercase"
                       >
                         {COPY.join.classYear[lang]}
                       </label>
@@ -276,7 +276,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                         id="classYear"
                         value={classYear}
                         onChange={(e) => setClassYear(e.target.value)}
-                        className="w-full rounded border border-[#2E2E34] bg-[#121212] px-3.5 py-2.5 text-sm text-[#EDEDED] focus:border-[#38BDF8] focus:outline-none"
+                        className="w-full rounded border border-[#1E3252] bg-[#070D19] px-3.5 py-2.5 text-sm text-[#F1F5F9] focus:border-[#0EA5E9] focus:outline-none"
                       >
                         <option value="Prep">{lang === 'en' ? 'Prep Year' : 'Hazırlık'}</option>
                         <option value="1st Year">{lang === 'en' ? '1st Year' : '1. Sınıf'}</option>
@@ -290,9 +290,9 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                     </div>
                   </div>
 
-                  {/* Interactive Multi-Select Track Pills */}
+                  {/* Interactive Multi-Select Track Pills (Highlight in #0EA5E9) */}
                   <div>
-                    <span className="mb-2.5 block font-mono text-[11px] text-[#9CA3AF] uppercase">
+                    <span className="mb-2.5 block font-mono text-[11px] text-[#94A3B8] uppercase">
                       {COPY.join.tracksLabel[lang]}
                     </span>
                     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -306,14 +306,14 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                             aria-pressed={active}
                             className={`flex items-center justify-between rounded border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
                               active
-                                ? 'border-[#FF5722] bg-[#FF5722]/15 text-[#EDEDED] shadow-[0_0_14px_rgba(255,87,34,0.2)]'
-                                : 'border-[#2E2E34] bg-[#121212] text-[#9CA3AF] hover:border-[#38BDF8]/60 hover:text-[#EDEDED]'
+                                ? 'border-[#0EA5E9] bg-[#0EA5E9] text-[#070D19] shadow-[0_0_18px_rgba(14,165,233,0.35)]'
+                                : 'border-[#1E3252] bg-[#070D19] text-[#94A3B8] hover:border-[#38BDF8]/60 hover:text-[#F1F5F9]'
                             }`}
                           >
-                            <span className="text-sm font-medium">{track.label[lang]}</span>
+                            <span className="text-sm font-semibold">{track.label[lang]}</span>
                             <span
-                              className={`font-mono text-[10px] font-semibold ${
-                                active ? 'text-[#FF5722]' : 'text-[#38BDF8]/80'
+                              className={`font-mono text-[10px] font-bold ${
+                                active ? 'text-[#070D19]/85' : 'text-[#38BDF8]/80'
                               }`}
                             >
                               {track.tag}
@@ -323,7 +323,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                       })}
                     </div>
                     {trackError && (
-                      <p className="mt-2 font-mono text-xs text-[#FF5722]">
+                      <p className="mt-2 font-mono text-xs text-[#38BDF8]">
                         {COPY.join.validationTrack[lang]}
                       </p>
                     )}
@@ -331,7 +331,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
 
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded bg-[#FF5722] px-6 py-3.5 font-display text-sm font-bold tracking-wider text-[#121212] uppercase transition-all hover:bg-[#ff6d40] hover:shadow-[0_0_24px_rgba(255,87,34,0.45)] cursor-pointer"
+                    className="btn-cobalt inline-flex w-full items-center justify-center gap-2 rounded px-6 py-3.5 font-display text-sm font-bold tracking-wider uppercase cursor-pointer"
                   >
                     <Send className="h-4 w-4 stroke-[2.5]" />
                     {COPY.join.submitBtn[lang]}
