@@ -18,7 +18,7 @@ export interface EventItem {
 
 export interface TeamMember {
   id: string;
-  tier: 1 | 2 | 3 | 4;
+  tier: 1 | 2 | 3 | 4 | 5;
   name: string;
   initials: string;
   photo: string;
@@ -32,13 +32,13 @@ export interface TeamMember {
 
 export interface PillarItem {
   id: string;
-  code: string;
+  code: { en: string; tr: string };
   accent: 'cobalt' | 'cyan';
   icon: 'cpu' | 'terminal' | 'trophy';
   title: { en: string; tr: string };
   subtitle: { en: string; tr: string };
   bullets: { en: string[]; tr: string[] };
-  stat: { value: string; label: { en: string; tr: string } };
+  stat: { value: { en: string; tr: string }; label: { en: string; tr: string } };
 }
 
 export const NAV_LINKS = [
@@ -52,22 +52,25 @@ export const NAV_LINKS = [
 export const PILLARS: PillarItem[] = [
   {
     id: 'competitive',
-    code: '01 // PROJE & YARIŞMA TAKIMLARI',
+    code: {
+      en: '01 // PROJECT & COMPETITION TEAMS',
+      tr: '01 // PROJE & YARIŞMA TAKIMLARI',
+    },
     accent: 'cobalt',
     icon: 'cpu',
     title: {
-      en: 'Yarışma Takımlarımız',
+      en: 'Competition Teams',
       tr: 'Yarışma Takımlarımız',
     },
     subtitle: {
-      en: 'Fikir aşamasından saha testlerine kadar tamamen öğrenciler tarafından geliştirilen robotik sistemler.',
+      en: 'Robotic systems developed entirely by students from initial concept to field testing.',
       tr: 'Fikir aşamasından saha testlerine kadar tamamen öğrenciler tarafından geliştirilen robotik sistemler.',
     },
     bullets: {
       en: [
-        'Otonom İHA ve görüntü işleme tabanlı hava araçları',
-        'Zorlu arazi koşullarına uygun İnsansız Kara Araçları (İKA)',
-        'ODTÜ Robot Günleri, İTÜ Robot Olimpiyatları ve TEKNOFEST hazırlıkları',
+        'Autonomous UAVs and computer-vision-guided aerial vehicles',
+        'Unmanned Ground Vehicles (UGVs) engineered for rugged terrain',
+        'Preparations for ODTÜ Robot Günleri, İTÜ Robot Olimpiyatları & TEKNOFEST',
       ],
       tr: [
         'Otonom İHA ve görüntü işleme tabanlı hava araçları',
@@ -76,28 +79,31 @@ export const PILLARS: PillarItem[] = [
       ],
     },
     stat: {
-      value: '12+',
-      label: { en: 'ULUSAL DERECE', tr: 'ULUSAL DERECE' },
+      value: { en: '12+', tr: '12+' },
+      label: { en: 'NATIONAL PODIUMS', tr: 'ULUSAL DERECE' },
     },
   },
   {
     id: 'workshops',
-    code: '02 // EĞİTİM & GELİŞİM',
+    code: {
+      en: '02 // TRAINING & DEVELOPMENT',
+      tr: '02 // EĞİTİM & GELİŞİM',
+    },
     accent: 'cyan',
     icon: 'terminal',
     title: {
-      en: 'Uygulamalı Teknik Atölyeler',
+      en: 'Hands-On Technical Workshops',
       tr: 'Uygulamalı Teknik Atölyeler',
     },
     subtitle: {
-      en: 'Sıfırdan başlayanları bile proje geliştirecek seviyeye taşıyan akran odaklı mühendislik eğitimleri.',
+      en: 'Peer-led engineering trainings that take even complete beginners to project-ready proficiency.',
       tr: 'Sıfırdan başlayanları bile proje geliştirecek seviyeye taşıyan akran odaklı mühendislik eğitimleri.',
     },
     bullets: {
       en: [
-        'Gömülü sistemler, C/C++ ve mikrodenetleyici programlama',
-        'Elektronik devre kurulumu ve uygulamalı lehimleme eğitimleri',
-        'SolidWorks ile 3B CAD tasarım ve montaj modelleme eğitimleri',
+        'Embedded systems, C/C++, and microcontroller programming',
+        'Electronic circuit assembly and hands-on soldering trainings',
+        '3D CAD design and assembly modeling workshops with SolidWorks',
       ],
       tr: [
         'Gömülü sistemler, C/C++ ve mikrodenetleyici programlama',
@@ -106,28 +112,31 @@ export const PILLARS: PillarItem[] = [
       ],
     },
     stat: {
-      value: '40+ Saat',
-      label: { en: 'YILLIK EĞİTİM & ATÖLYE', tr: 'YILLIK EĞİTİM & ATÖLYE' },
+      value: { en: '40+ Hours', tr: '40+ Saat' },
+      label: { en: 'ANNUAL WORKSHOPS & TRAINING', tr: 'YILLIK EĞİTİM & ATÖLYE' },
     },
   },
   {
     id: 'flagship',
-    code: '03 // ETKİNLİK & TOPLULUK',
+    code: {
+      en: '03 // EVENTS & COMMUNITY',
+      tr: '03 // ETKİNLİK & TOPLULUK',
+    },
     accent: 'cobalt',
     icon: 'trophy',
     title: {
-      en: 'Organizasyon ve Zirveler',
+      en: 'Organizations & Summits',
       tr: 'Organizasyon ve Zirveler',
     },
     subtitle: {
-      en: "Türkiye'nin dört bir yanından teknoloji meraklılarını ve sektör profesyonellerini kampüsümüzde buluşturuyoruz.",
+      en: 'Bringing together tech enthusiasts and industry professionals from across Türkiye on our campus.',
       tr: "Türkiye'nin dört bir yanından teknoloji meraklılarını ve sektör profesyonellerini kampüsümüzde buluşturuyoruz.",
     },
     bullets: {
       en: [
-        'Geleneksel Uluslararası Marmara Robot Olimpiyatları',
-        'Sektör mühendisleriyle teknik söyleşiler ve kariyer buluşmaları',
-        'Kulüp içi tanışma buluşmaları ve çeşitli sosyal etkinlikler',
+        'Traditional International Marmara Robot Olympics (Marmara Robot Olimpiyatları)',
+        'Technical talks and career meetups with industry engineers',
+        'Club welcome meetups and community social events',
       ],
       tr: [
         'Geleneksel Uluslararası Marmara Robot Olimpiyatları',
@@ -136,8 +145,8 @@ export const PILLARS: PillarItem[] = [
       ],
     },
     stat: {
-      value: "2010'dan Beri",
-      label: { en: 'KÖKLÜ DENEYİM', tr: 'KÖKLÜ DENEYİM' },
+      value: { en: 'Since 2010', tr: "2010'dan Beri" },
+      label: { en: 'PROVEN HERITAGE', tr: 'KÖKLÜ DENEYİM' },
     },
   },
 ];
@@ -263,15 +272,69 @@ export const TEAM_MEMBERS: TeamMember[] = [
     accent: 'cobalt',
   },
 
-  // Tier 4: Yönetim Kurulu — 2. Sıra (4 kişi)
+  // Tier 4: Sponsorluk & Sosyal Medya Sorumluları (4 kişi)
+  {
+    id: 'ceren-cakici',
+    tier: 4,
+    name: 'Ceren Çakıcı',
+    initials: 'CÇ',
+    photo: '/team/ceren-cakici.jpg',
+    photoPosition: 'center 38%',
+    callsign: 'YK-08 // SPONSOR',
+    role: { en: 'Sponsorship Coordinator', tr: 'Sponsorluk Sorumlusu' },
+    github: 'https://github.com/muferobotics',
+    linkedin: 'https://linkedin.com',
+    accent: 'cobalt',
+  },
+  {
+    id: 'gorkem-sisman',
+    tier: 4,
+    name: 'Görkem Şişman',
+    initials: 'GŞ',
+    photo: '/team/gorkem-sisman.jpg',
+    photoPosition: 'center 25%',
+    callsign: 'YK-09 // SPONSOR & MEDYA',
+    role: { en: 'Sponsorship & Social Media Coordinator', tr: 'Sponsorluk ve Sosyal Medya Sorumlusu' },
+    github: 'https://github.com/muferobotics',
+    linkedin: 'https://linkedin.com',
+    accent: 'cyan',
+  },
+  {
+    id: 'berra-basciftci',
+    tier: 4,
+    name: 'Berra Başçiftçi',
+    initials: 'BB',
+    photo: '/team/berra-basciftci.jpg',
+    photoPosition: 'center 28%',
+    callsign: 'YK-10 // MEDYA',
+    role: { en: 'Social Media Coordinator', tr: 'Sosyal Medya Sorumlusu' },
+    github: 'https://github.com/muferobotics',
+    linkedin: 'https://linkedin.com',
+    accent: 'cobalt',
+  },
+  {
+    id: 'bedrunnisa-ince',
+    tier: 4,
+    name: 'Bedrunnisa İnce',
+    initials: 'Bİ',
+    photo: '/team/bedrunnisa-ince.jpg',
+    photoPosition: 'center 30%',
+    callsign: 'YK-11 // MEDYA',
+    role: { en: 'Social Media Coordinator', tr: 'Sosyal Medya Sorumlusu' },
+    github: 'https://github.com/muferobotics',
+    linkedin: 'https://linkedin.com',
+    accent: 'cyan',
+  },
+
+  // Tier 5: Yönetim Kurulu Üyeleri (4 kişi)
   {
     id: 'meliksah-misirlioglu',
-    tier: 4,
+    tier: 5,
     name: 'Melikşah Mısırlıoğlu',
     initials: 'MM',
     photo: '/team/meliksah-misirlioglu.jpg',
     photoPosition: 'center 45%',
-    callsign: 'YK-08 // ÜYE',
+    callsign: 'YK-12 // ÜYE',
     role: { en: 'Board Member', tr: 'Yönetim Kurulu Üyesi' },
     github: 'https://github.com/muferobotics',
     linkedin: 'https://linkedin.com',
@@ -279,12 +342,12 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'kerim-ali-kahya',
-    tier: 4,
+    tier: 5,
     name: 'Kerim Ali Kahya',
     initials: 'KK',
     photo: '/team/kerim-ali-kahya.jpg',
     photoPosition: 'center 60%',
-    callsign: 'YK-09 // ÜYE',
+    callsign: 'YK-13 // ÜYE',
     role: { en: 'Board Member', tr: 'Yönetim Kurulu Üyesi' },
     github: 'https://github.com/muferobotics',
     linkedin: 'https://linkedin.com',
@@ -292,12 +355,12 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'berke-yalaz',
-    tier: 4,
+    tier: 5,
     name: 'Berke Yalaz',
     initials: 'BY',
     photo: '/team/berke-yalaz.jpg',
     photoPosition: 'center 65%',
-    callsign: 'YK-10 // ÜYE',
+    callsign: 'YK-14 // ÜYE',
     role: { en: 'Board Member', tr: 'Yönetim Kurulu Üyesi' },
     github: 'https://github.com/muferobotics',
     linkedin: 'https://linkedin.com',
@@ -305,12 +368,12 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'omer-faruk-gunay',
-    tier: 4,
+    tier: 5,
     name: 'Ömer Faruk Günay',
     initials: 'ÖG',
     photo: '/team/omer-faruk-gunay.jpg',
     photoPosition: 'center 55%',
-    callsign: 'YK-11 // ÜYE',
+    callsign: 'YK-15 // ÜYE',
     role: { en: 'Board Member', tr: 'Yönetim Kurulu Üyesi' },
     github: 'https://github.com/muferobotics',
     linkedin: 'https://linkedin.com',
@@ -380,15 +443,15 @@ export const COPY = {
   },
   whatWeDo: {
     eyebrow: {
-      en: '01 // FAALİYET ALANLARIMIZ',
+      en: '01 // WHAT WE DO',
       tr: '01 // FAALİYET ALANLARIMIZ',
     },
     title: {
-      en: 'ATÖLYEDE ÖĞRENİYOR, SAHADA YARIŞIYORUZ',
+      en: 'WE LEARN IN THE LAB, WE COMPETE IN THE FIELD',
       tr: 'ATÖLYEDE ÖĞRENİYOR, SAHADA YARIŞIYORUZ',
     },
     subtitle: {
-      en: 'Teorik mühendislik bilgisini gerçeğe dönüştürüyor; mekanik tasarımdan otonom yazılıma kadar her aşamayı birlikte geliştiriyoruz.',
+      en: 'We turn theoretical engineering knowledge into reality — building every stage together from mechanical design to autonomous software.',
       tr: 'Teorik mühendislik bilgisini gerçeğe dönüştürüyor; mekanik tasarımdan otonom yazılıma kadar her aşamayı birlikte geliştiriyoruz.',
     },
   },

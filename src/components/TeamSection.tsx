@@ -89,6 +89,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
   const tier2 = TEAM_MEMBERS.filter((m) => m.tier === 2);
   const tier3 = TEAM_MEMBERS.filter((m) => m.tier === 3);
   const tier4 = TEAM_MEMBERS.filter((m) => m.tier === 4);
+  const tier5 = TEAM_MEMBERS.filter((m) => m.tier === 5);
 
   return (
     <section
@@ -193,6 +194,18 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
                 member={member}
                 lang={lang}
                 delay={0.22 + idx * 0.05}
+              />
+            ))}
+          </div>
+
+          {/* Row 5: 4 People (Sponsorluk & Sosyal Medya) */}
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {tier5.map((member, idx) => (
+              <MemberCard
+                key={member.id}
+                member={member}
+                lang={lang}
+                delay={0.28 + idx * 0.05}
               />
             ))}
           </div>

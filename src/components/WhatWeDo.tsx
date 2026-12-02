@@ -56,7 +56,7 @@ export const WhatWeDo: React.FC<WhatWeDoProps> = ({ lang }) => {
                   {/* Code + Blue-Tinted Icon Box */}
                   <div className="mb-5 flex items-center justify-between">
                     <span className="font-mono text-[11px] font-medium tracking-widest text-[#94A3B8]">
-                      {pillar.code}
+                      {pillar.code[lang]}
                     </span>
                     <div
                       className={`flex h-10 w-10 items-center justify-center rounded border ${
@@ -105,7 +105,7 @@ export const WhatWeDo: React.FC<WhatWeDoProps> = ({ lang }) => {
                       isCobalt ? 'text-[#0EA5E9]' : 'text-[#38BDF8]'
                     }`}
                   >
-                    {pillar.stat.value}
+                    {pillar.stat.value[lang]}
                   </span>
                 </div>
               </motion.article>
