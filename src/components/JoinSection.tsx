@@ -1,18 +1,18 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React from 'react';
 import {
+  ArrowUpRight,
   CheckCircle2,
+  Compass,
   Cpu,
+  ExternalLink,
   Github,
   Instagram,
-  Send,
-  Sparkles,
+  ShieldCheck,
+  Users,
   Wrench,
   Youtube,
-  Compass,
-  Users,
 } from 'lucide-react';
-import { COPY, INTEREST_TRACKS, Lang } from '../data/content';
+import { COPY, Lang, MEMBERSHIP_URL } from '../data/content';
 import { SectionHeader } from './HudBrackets';
 
 interface JoinSectionProps {
@@ -22,37 +22,6 @@ interface JoinSectionProps {
 const PERK_ICONS = [Wrench, Cpu, Compass, Users];
 
 export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [department, setDepartment] = useState('Mechatronics Engineering');
-  const [classYear, setClassYear] = useState('2nd Year');
-  const [selectedTracks, setSelectedTracks] = useState<string[]>(['embedded', 'software']);
-  const [trackError, setTrackError] = useState(false);
-  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
-
-  const toggleTrack = (id: string) => {
-    setTrackError(false);
-    setSelectedTracks((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    );
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (selectedTracks.length === 0) {
-      setTrackError(true);
-      return;
-    }
-    const refCode = `MUFE-26-${Math.floor(1000 + Math.random() * 9000)}`;
-    setSubmittedRef(refCode);
-  };
-
-  const handleReset = () => {
-    setSubmittedRef(null);
-    setFullName('');
-    setEmail('');
-  };
-
   return (
     <section
       id="join"
@@ -128,216 +97,66 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
             </div>
           </div>
 
-          {/* Right Column: Interactive Dark Navy Form Card (#0F1A2E) */}
+          {/* Right Column: Official Marmara ESKS Membership Redirect Card */}
           <div className="lg:col-span-7">
-            <div className="relative overflow-hidden rounded-lg border border-[#1E3252] bg-[#0F1A2E] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.45),0_0_28px_rgba(14,165,233,0.08)] sm:p-8">
+            <div className="relative overflow-hidden rounded-lg border border-[#1E3252] bg-[#0F1A2E] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.45),0_0_28px_rgba(14,165,233,0.1)] sm:p-8">
               <div className="absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-[#2563EB] via-[#0EA5E9] to-[#38BDF8]" />
 
               <div className="mb-6 flex items-center justify-between border-b border-[#1E3252] pb-4">
                 <div>
-                  <span className="font-mono text-[10px] tracking-[0.2em] text-[#38BDF8]">
-                    RECRUITMENT // FALL-2026
+                  <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#38BDF8]">
+                    {COPY.join.esksTag[lang]}
                   </span>
-                  <h3 className="mt-1 font-display text-xl font-bold text-[#F1F5F9]">
-                    {COPY.join.formTitle[lang]}
+                  <h3 className="mt-1 font-display text-2xl font-bold text-[#F1F5F9]">
+                    {COPY.join.esksTitle[lang]}
                   </h3>
                 </div>
-                <Sparkles className="h-5 w-5 text-[#38BDF8]" />
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#0EA5E9]/35 bg-[#0EA5E9]/12 text-[#38BDF8]">
+                  <ShieldCheck className="h-5 w-5" />
+                </div>
               </div>
 
-              {submittedRef ? (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="rounded-lg border border-[#38BDF8]/45 bg-[#070D19] p-6 shadow-[0_0_24px_rgba(56,189,248,0.12)]"
+              <p className="text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+                {COPY.join.esksDesc[lang]}
+              </p>
+
+              {/* Step-by-Step ESKS Guide */}
+              <div className="mt-6 space-y-3 rounded-lg border border-[#1E3252] bg-[#070D19] p-5">
+                {COPY.join.esksSteps[lang].map((step, i) => (
+                  <div key={step} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#0EA5E9]/50 bg-[#0EA5E9]/15 font-mono text-[11px] font-bold text-[#38BDF8]">
+                      {i + 1}
+                    </span>
+                    <p className="text-sm leading-snug text-[#F1F5F9]/90">{step}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Primary ESKS Redirect Button */}
+              <div className="mt-7">
+                <a
+                  href={MEMBERSHIP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-cobalt inline-flex w-full items-center justify-center gap-2.5 rounded px-6 py-4 font-display text-base font-bold tracking-wider uppercase"
                 >
-                  <div className="flex items-center gap-3 text-[#38BDF8]">
-                    <CheckCircle2 className="h-6 w-6 shrink-0" />
-                    <span className="font-mono text-xs font-bold tracking-wider">
-                      {COPY.join.successBannerTitle[lang]}
-                    </span>
-                  </div>
-                  <p className="mt-3 text-sm leading-relaxed text-[#F1F5F9]">
-                    {COPY.join.successBannerText[lang]}
-                  </p>
-                  <div className="mt-4 grid grid-cols-1 gap-2 rounded border border-[#1E3252] bg-[#0F1A2E] p-3.5 font-mono text-xs sm:grid-cols-2">
-                    <div>
-                      <span className="text-[#94A3B8]">REF ID: </span>
-                      <span className="font-bold text-[#38BDF8]">{submittedRef}</span>
-                    </div>
-                    <div>
-                      <span className="text-[#94A3B8]">APPLICANT: </span>
-                      <span className="text-[#F1F5F9]">{fullName}</span>
-                    </div>
-                    <div className="sm:col-span-2">
-                      <span className="text-[#94A3B8]">TRACKS: </span>
-                      <span className="text-[#0EA5E9]">
-                        {selectedTracks
-                          .map(
-                            (id) =>
-                              INTEREST_TRACKS.find((t) => t.id === id)?.label[lang],
-                          )
-                          .join(' • ')}
-                      </span>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleReset}
-                    className="mt-5 rounded border border-[#1E3252] bg-[#0F1A2E] px-4 py-2 font-mono text-xs font-semibold text-[#F1F5F9] transition-colors hover:border-[#0EA5E9] hover:text-[#38BDF8] cursor-pointer"
-                  >
-                    {COPY.join.resetFormBtn[lang]}
-                  </button>
-                </motion.div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="fullName"
-                        className="mb-1.5 block font-mono text-[11px] text-[#94A3B8] uppercase"
-                      >
-                        {COPY.join.fullName[lang]} *
-                      </label>
-                      <input
-                        id="fullName"
-                        type="text"
-                        required
-                        value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        placeholder={lang === 'en' ? 'e.g. Deniz Arslan' : 'Örn. Deniz Arslan'}
-                        className="w-full rounded border border-[#1E3252] bg-[#070D19] px-3.5 py-2.5 text-sm text-[#F1F5F9] placeholder-[#94A3B8]/50 focus:border-[#0EA5E9] focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="univEmail"
-                        className="mb-1.5 block font-mono text-[11px] text-[#94A3B8] uppercase"
-                      >
-                        {COPY.join.email[lang]} *
-                      </label>
-                      <input
-                        id="univEmail"
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="deniz.arslan@marun.edu.tr"
-                        className="w-full rounded border border-[#1E3252] bg-[#070D19] px-3.5 py-2.5 text-sm text-[#F1F5F9] placeholder-[#94A3B8]/50 focus:border-[#0EA5E9] focus:outline-none"
-                      />
-                    </div>
-                  </div>
+                  {COPY.join.esksBtn[lang]}
+                  <ArrowUpRight className="h-5 w-5 stroke-[2.5]" />
+                </a>
+                <div className="mt-3 flex items-center justify-center gap-1.5 font-mono text-xs text-[#94A3B8]">
+                  <ExternalLink className="h-3.5 w-3.5 text-[#38BDF8]" />
+                  <span>{COPY.join.esksNote[lang]}</span>
+                </div>
+              </div>
 
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="department"
-                        className="mb-1.5 block font-mono text-[11px] text-[#94A3B8] uppercase"
-                      >
-                        {COPY.join.department[lang]}
-                      </label>
-                      <select
-                        id="department"
-                        value={department}
-                        onChange={(e) => setDepartment(e.target.value)}
-                        className="w-full rounded border border-[#1E3252] bg-[#070D19] px-3.5 py-2.5 text-sm text-[#F1F5F9] focus:border-[#0EA5E9] focus:outline-none"
-                      >
-                        <option value="Mechatronics Engineering">
-                          {lang === 'en' ? 'Mechatronics Engineering' : 'Mekatronik Mühendisliği'}
-                        </option>
-                        <option value="Electrical & Electronics Engineering">
-                          {lang === 'en'
-                            ? 'Electrical & Electronics Engineering'
-                            : 'Elektrik-Elektronik Mühendisliği'}
-                        </option>
-                        <option value="Computer Engineering">
-                          {lang === 'en' ? 'Computer Engineering' : 'Bilgisayar Mühendisliği'}
-                        </option>
-                        <option value="Mechanical Engineering">
-                          {lang === 'en' ? 'Mechanical Engineering' : 'Makine Mühendisliği'}
-                        </option>
-                        <option value="Industrial Engineering">
-                          {lang === 'en' ? 'Industrial Engineering' : 'Endüstri Mühendisliği'}
-                        </option>
-                        <option value="Other Engineering">
-                          {lang === 'en' ? 'Other Engineering Dept.' : 'Diğer Mühendislik Bölümleri'}
-                        </option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="classYear"
-                        className="mb-1.5 block font-mono text-[11px] text-[#94A3B8] uppercase"
-                      >
-                        {COPY.join.classYear[lang]}
-                      </label>
-                      <select
-                        id="classYear"
-                        value={classYear}
-                        onChange={(e) => setClassYear(e.target.value)}
-                        className="w-full rounded border border-[#1E3252] bg-[#070D19] px-3.5 py-2.5 text-sm text-[#F1F5F9] focus:border-[#0EA5E9] focus:outline-none"
-                      >
-                        <option value="Prep">{lang === 'en' ? 'Prep Year' : 'Hazırlık'}</option>
-                        <option value="1st Year">{lang === 'en' ? '1st Year' : '1. Sınıf'}</option>
-                        <option value="2nd Year">{lang === 'en' ? '2nd Year' : '2. Sınıf'}</option>
-                        <option value="3rd Year">{lang === 'en' ? '3rd Year' : '3. Sınıf'}</option>
-                        <option value="4th Year">{lang === 'en' ? '4th Year' : '4. Sınıf'}</option>
-                        <option value="Graduate">
-                          {lang === 'en' ? 'MSc / PhD' : 'Yüksek Lisans / Doktora'}
-                        </option>
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* Interactive Multi-Select Track Pills (Highlight in #0EA5E9) */}
-                  <div>
-                    <span className="mb-2.5 block font-mono text-[11px] text-[#94A3B8] uppercase">
-                      {COPY.join.tracksLabel[lang]}
-                    </span>
-                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                      {INTEREST_TRACKS.map((track) => {
-                        const active = selectedTracks.includes(track.id);
-                        return (
-                          <button
-                            key={track.id}
-                            type="button"
-                            onClick={() => toggleTrack(track.id)}
-                            aria-pressed={active}
-                            className={`flex items-center justify-between rounded border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
-                              active
-                                ? 'border-[#0EA5E9] bg-[#0EA5E9] text-[#070D19] shadow-[0_0_18px_rgba(14,165,233,0.35)]'
-                                : 'border-[#1E3252] bg-[#070D19] text-[#94A3B8] hover:border-[#38BDF8]/60 hover:text-[#F1F5F9]'
-                            }`}
-                          >
-                            <span className="text-sm font-semibold">{track.label[lang]}</span>
-                            <span
-                              className={`font-mono text-[10px] font-bold ${
-                                active ? 'text-[#070D19]/85' : 'text-[#38BDF8]/80'
-                              }`}
-                            >
-                              {track.tag}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                    {trackError && (
-                      <p className="mt-2 font-mono text-xs text-[#38BDF8]">
-                        {COPY.join.validationTrack[lang]}
-                      </p>
-                    )}
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="btn-cobalt inline-flex w-full items-center justify-center gap-2 rounded px-6 py-3.5 font-display text-sm font-bold tracking-wider uppercase cursor-pointer"
-                  >
-                    <Send className="h-4 w-4 stroke-[2.5]" />
-                    {COPY.join.submitBtn[lang]}
-                  </button>
-                </form>
-              )}
+              {/* Subtle status footer */}
+              <div className="mt-6 flex items-center justify-between border-t border-[#1E3252] pt-4 font-mono text-[11px] text-[#94A3B8]">
+                <span className="inline-flex items-center gap-1.5 text-[#38BDF8]">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  ESKS.MARMARA.EDU.TR
+                </span>
+                <span>MUFE ROBOTICS</span>
+              </div>
             </div>
           </div>
         </div>

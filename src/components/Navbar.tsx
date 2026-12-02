@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { COPY, Lang, NAV_LINKS } from '../data/content';
+import { COPY, Lang, MEMBERSHIP_URL, NAV_LINKS } from '../data/content';
 
 interface NavbarProps {
   lang: Lang;
@@ -91,7 +91,9 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
           </div>
 
           <a
-            href="#join"
+            href={MEMBERSHIP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-cobalt inline-flex items-center gap-1.5 rounded px-4 py-2 font-display text-sm font-semibold tracking-wide uppercase"
           >
             {COPY.navbar.cta[lang]}
@@ -141,7 +143,9 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
                 </a>
               ))}
               <a
-                href="#join"
+                href={MEMBERSHIP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
                 className="btn-cobalt mt-2 inline-flex items-center justify-center gap-1.5 rounded px-4 py-2.5 font-display text-sm font-bold tracking-wide uppercase"
               >

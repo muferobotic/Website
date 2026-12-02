@@ -22,29 +22,25 @@ const MemberCard: React.FC<{
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.4, delay }}
-      className={`tech-card flex flex-col justify-between rounded-lg p-5 ${
+      className={`tech-card group flex flex-col justify-between rounded-lg p-4 sm:p-5 ${
         !isCobalt ? 'tech-card-cyan' : ''
       } ${className}`}
     >
       <div>
-        {/* Stylized Telemetry Avatar Frame with #0EA5E9 Ring */}
-        <div className="relative mb-5 flex h-32 items-center justify-center overflow-hidden rounded border border-[#1E3252] bg-[#070D19] bg-blueprint-fine">
+        {/* HUD-Framed Member Portrait */}
+        <div className="relative mb-4 aspect-square w-full overflow-hidden rounded border border-[#1E3252] bg-[#070D19] ring-1 ring-[#0EA5E9]/30 transition-all duration-300 group-hover:ring-[#0EA5E9]/70">
           <HudBrackets color={member.accent} size="sm" />
-          <span className="absolute top-2.5 left-3 font-mono text-[10px] tracking-wider text-[#94A3B8]">
+          <img
+            src={member.photo}
+            alt={member.name}
+            loading="lazy"
+            style={{ objectPosition: member.photoPosition ?? 'center' }}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#070D19]/90 via-[#070D19]/30 to-transparent" />
+          <span className="absolute bottom-2 left-2.5 rounded border border-[#1E3252] bg-[#070D19]/85 px-2 py-0.5 font-mono text-[10px] tracking-wider text-[#94A3B8] backdrop-blur-sm">
             {member.callsign}
           </span>
-
-          {/* Cobalt Ring Monogram Avatar */}
-          <div className="relative flex h-18 w-18 items-center justify-center rounded-full border-2 border-[#0EA5E9] bg-[#0F1A2E] shadow-[0_0_24px_rgba(14,165,233,0.28)]">
-            <span className="font-display text-xl font-bold tracking-tight text-[#F1F5F9]">
-              {member.initials}
-            </span>
-            <span
-              className={`absolute -right-0.5 -bottom-0.5 h-3.5 w-3.5 rounded-full border-2 border-[#070D19] ${
-                isCobalt ? 'bg-[#0EA5E9]' : 'bg-[#38BDF8]'
-              }`}
-            />
-          </div>
         </div>
 
         {/* Role Badge in #38BDF8 */}
@@ -52,39 +48,37 @@ const MemberCard: React.FC<{
           {member.role[lang]}
         </span>
 
-        {/* Name & Department */}
-        <h3 className="mt-3 font-display text-lg font-bold text-[#F1F5F9]">
+        {/* Name */}
+        <h3 className="mt-2.5 font-display text-lg leading-snug font-bold text-[#F1F5F9]">
           {member.name}
         </h3>
-        <p className="mt-0.5 font-mono text-xs text-[#94A3B8]">
-          {member.department[lang]}
-        </p>
-
-        <p className="mt-2.5 text-xs leading-relaxed text-[#94A3B8]">
-          {member.focus[lang]}
-        </p>
       </div>
 
       {/* Interactive GitHub & LinkedIn Links */}
-      <div className="mt-5 flex items-center gap-2.5 border-t border-[#1E3252] pt-4">
-        <a
-          href={member.github}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`${member.name} GitHub`}
-          className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#1E3252] bg-[#070D19] text-[#94A3B8] transition-colors hover:border-[#0EA5E9] hover:text-[#38BDF8]"
-        >
-          <Github className="h-4 w-4" />
-        </a>
-        <a
-          href={member.linkedin}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`${member.name} LinkedIn`}
-          className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#1E3252] bg-[#070D19] text-[#94A3B8] transition-colors hover:border-[#0EA5E9] hover:text-[#38BDF8]"
-        >
-          <Linkedin className="h-4 w-4" />
-        </a>
+      <div className="mt-4 flex items-center justify-between border-t border-[#1E3252] pt-3.5">
+        <span className="font-mono text-[10px] tracking-wider text-[#94A3B8]">
+          MUFE ROBOTICS
+        </span>
+        <div className="flex items-center gap-2">
+          <a
+            href={member.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${member.name} GitHub`}
+            className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#1E3252] bg-[#070D19] text-[#94A3B8] transition-colors hover:border-[#0EA5E9] hover:text-[#38BDF8]"
+          >
+            <Github className="h-4 w-4" />
+          </a>
+          <a
+            href={member.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${member.name} LinkedIn`}
+            className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#1E3252] bg-[#070D19] text-[#94A3B8] transition-colors hover:border-[#0EA5E9] hover:text-[#38BDF8]"
+          >
+            <Linkedin className="h-4 w-4" />
+          </a>
+        </div>
       </div>
     </motion.article>
   );
@@ -110,7 +104,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
 
         {/* Pyramid Hierarchy: 1 -> 2 -> 4 -> 4 (11 Members) */}
         <div className="flex flex-col">
-          {/* Row 1: 1 Person (Centered Apex) */}
+          {/* Row 1: 1 Person (Kulüp Başkanı — Centered Apex) */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-8">
             {tier1.map((member) => (
               <MemberCard
@@ -136,7 +130,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
             </div>
           </div>
 
-          {/* Row 2: 2 People (Centered Executive Row) */}
+          {/* Row 2: 2 People (Başkan Yardımcısı & Genel Sekreter) */}
           <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-0 lg:grid-cols-8">
             {tier2.map((member, idx) => (
               <MemberCard
@@ -179,7 +173,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
             </div>
           </div>
 
-          {/* Row 3: 4 People (Technical Division Leads) */}
+          {/* Row 3: 4 People */}
           <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-0 lg:grid-cols-4">
             {tier3.map((member, idx) => (
               <MemberCard
@@ -191,7 +185,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
             ))}
           </div>
 
-          {/* Row 4: 4 People (Team Captains & Club Operations) */}
+          {/* Row 4: 4 People */}
           <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {tier4.map((member, idx) => (
               <MemberCard
